@@ -1,0 +1,35 @@
+\documentclass[aspectratio=169]{beamer}
+\usepackage{panqueques}
+\usepackage{multirow}
+\usepackage{pgfplots}
+\usepackage{mathtools,amssymb}
+\usepackage{tikz}
+\usepackage[demo]{graphicx}
+\usepackage{xcolor}
+\usepackage{amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{authblk}
+\usepackage{hyperref}
+\usepackage{placeins}
+\pgfplotsset{compat=1.7}
+\pgfmathdeclarefunction{gauss}{2}{\pgfmathparse{1/(#2*sqrt(2*pi))*exp(-((x-#1)^2)/(2*#2^2))}%
+}
+
+\title{A Recipe for Failure: Lessons from Telecommunication, Robotics, and AI}
+\author{Charles Meyers}
+\date{28 April 2023}
+
+\begin{document}
+
+%title-page %%edit in 1-title-page folder
+\include{1-title-page/custom}
+
+%content %%edit in 2-content -> content.tex
+\include{2-content/content}
+
+%reference %%edit in 3-reference folder
+\include{3-reference/ref}
+
+\end{document}

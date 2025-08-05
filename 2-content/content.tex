@@ -1,0 +1,388 @@
+%introduction-example
+\begin{frame}[plain]
+    \begingroup
+        \fontfamily{qag}\selectfont
+        \Huge\color{black}\textbf{Introduction}\\[0.6em]
+    \endgroup
+    \begingroup
+        Drawing from his experience in  self-managing communications systems, self-navigating robobtics, and adversarial artificial intelligence, Charles Meyers will provide insight into what makes a system `safe', how rare events happen everyday, and why the $p$-value is a woefully inadequate measure in the age of big data. By mixing a mathematical understanding with a broad range of industry experience, he hopes to impart some cross-disciplinary wisdom from the frontiers of computation. 
+    \endgroup
+\end{frame}
+
+
+% \begin{frame}{Background}
+%     \begin{bee}[]
+%         \begin{itemize}
+%  \item Degrees in Applied Mathematics and Data Science from the \textit{City University of New York}
+%  \item \textit{Co-founder} of NYC Mesh, a not-for-profit internet service provider
+%  \item \textit{Product Owner}, Volkswagen's self-driving car project
+%  \item \textit{Organizer}, for NYC Hurricane Relief and Technical Support for Refugee Camps
+%  \item \textit{Hacker} of all things digital, artificial, and questionably intelligent
+%             \end{itemize}
+%     \end{bee}
+% \end{frame}
+
+
+\begin{frame}[plain]
+    \begin{bee}[There are two ways to be wrong]
+        Traditionally, in introductory statistics classes, we discuss two broad types of failures.
+            \begin{enumerate}[1)]
+ \item Type 1 Failure: \textbf{False Positive:} When you incorrectly believe a \textbf{False} thing to be \textbf{True}
+ \item Type 2 Failure: \textbf{False Negative:} When you incorrectly believe a \textbf{True} thing to be \textbf{False}
+            \end{enumerate}
+    \end{bee} 
+\end{frame}
+
+% \begin{frame}{Some Lessons}
+%     \begin{bee}[]
+%         \begin{enumerate}[1)]
+%          \item The \textbf{real-world} is hard to model
+%          \item Keep it \textbf{simple} because others have to use your work
+%          \item \textbf{Safety-critical} is a probability estimation
+%          \item Everything that will \textbf{go wrong}, will
+%          \item Only trust your tools if you \textbf{understand} them
+%         \end{enumerate}
+%     \end{bee}
+% \end{frame}
+
+
+
+
+%other examples
+
+
+
+
+\begin{frame}{Again, but as a table}
+\begin{table}[]
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{ll|ll|}
+\cline{3-4}
+  &       & \multicolumn{2}{l|}{Measurement}              \\ \cline{3-4} 
+  &       & \multicolumn{1}{l|}{True}& False              \\ \hline
+\multicolumn{1}{|l|}{\multirow{2}{*}{Reality}} & True  & \multicolumn{1}{l|}{True Positive}      & \begin{tabular}[c]{@{}l@{}}False Negative\\ Type 2\end{tabular} \\ \cline{2-4} 
+\multicolumn{1}{|l|}{}          & False & \multicolumn{1}{l|}{\begin{tabular}[c]{@{}l@{}}False Positive\\ Type 1\end{tabular}} & True Negative              \\ \hline
+\end{tabular}%
+}
+\end{table}
+\end{frame}
+
+\begin{frame}{The Normal Distribution}
+A video demonstrating the normal distribution:
+\href{https://www.youtube.com/watch?v=mzbAVFIs7sE}{Galton Board (Youtube)}
+
+\end{frame}
+
+\begin{frame}{Maybe you prefer a geometric interpretation?}
+    \pgfplotsset{compat=1.7}
+
+    \begin{tikzpicture}
+    
+    \begin{axis}[no markers, domain=0:10, samples=100,
+    axis lines*=left, xlabel=Measured Probability, ylabel=Frequency of Measurement,
+    height=6cm, width=10cm,
+    % xticklabels={Test A,Test B,Test C,Test D, Test A,Test B,Test C,Test D}, ytick=\empty,
+    enlargelimits=false, clip=false, axis on top,
+    grid = major]
+    \addplot [fill=blue!20, draw=none, domain=-3:3] {gauss(0,1)} \closedcycle;
+    \addplot [fill=blue!20, draw=none, domain=-3:-2] {gauss(0,1)} \closedcycle;
+    \addplot [fill=blue!20, draw=none, domain=-2:3] {gauss(0,1)} \closedcycle;
+    % \addplot [fill=blue!20, draw=none, domain=-2:-1] {gauss(0,1)} \closedcycle;
+    % \addplot [fill=blue!20, draw=none, domain=1:2] {gauss(0,1)} \closedcycle;
+    
+    \addplot [fill=red!20, draw=none, domain=-3:3] {gauss(1,1)} \closedcycle;
+    \addplot [fill=red!20, draw=none, domain=-3:-2] {gauss(1,1)} \closedcycle;
+    \addplot [fill=red!20, draw=none, domain=2:3] {gauss(1,1)} \closedcycle;
+    \addplot [fill=red!20, draw=none, domain=-2:-1] {gauss(1,1)} \closedcycle;
+    \addplot [fill=red!20, draw=none, domain=1:2] {gauss(1,1)} \closedcycle;
+    \end{axis}
+    \end{tikzpicture}
+\end{frame}
+
+\begin{frame}{P-Value}
+    A \textbf{Null-Hypothesis} is something like, "we do not have enough evidence to support the claim that..." and an \textbf{alternate hypothesis} says, "we have enough evidence to support the claim that..."
+    \textbf{P-value} is the probability that you measurements are due to nothing more than random noise. 
+    
+\end{frame}
+
+\begin{frame}{What about memes?}
+    \begin{figure}
+        \centering
+        \includegraphics[height=6cm]{2-content/type_meme.jpeg}
+        \caption{Type 1 and Type 2 Errors}
+    \end{figure}
+\end{frame}
+
+\begin{frame}{A formal definition}
+$$
+D_{KL}(P | Q) &= \sum_{i} P(i) \log \frac{P(i)}{Q(i)} \
+= \int_{-\infty}^{\infty} p(x) \log \frac{p(x)}{q(x)} dx
+$$
+
+$$
+P(X=k) = \frac{\binom{K}{k} \binom{N-K}{n-k}}{\binom{N}{n}}, \quad\text{for}\quad \max(0, n - (N - K)) \leq k \leq \min(n, K),
+$$
+\end{frame}
+
+\begin{frame}{Safety Integrity Level}
+    \begin{table}[!ht]
+    \begin{center}
+        \caption{Acceptable Failure Rates for different SIL levels in which a single death is possible, measured in failures per second.}
+        \begin{tabular}{l c cc}
+            \toprule
+            SIL  && On-demand Operation   & Continuous Operation \\
+            \cmidrule{1-1} \cmidrule{3-4}
+            I     && $[10^{-6}, 10^{-5})$  & $[10^{-10}, 10^{-9})$ \\
+            II    && $[10^{-7}, 10^{-6})$  & $[10^{-11}, 10^{-10})$ \\
+            III   && $[10^{-8}, 10^{-7})$  & $[10^{-12}, 10^{-11})$ \\
+            IV    && $[10^{-9}, 10^{-8})$  & $[10^{-13}, 10^{-12})$ \\
+            \bottomrule
+        \end{tabular}
+        \label{tab:rate}
+        \end{center}
+    \end{table} 
+
+\end{frame}
+
+
+\begin{frame}{Implications}
+     \begin{bee}[]
+        \begin{enumerate}[1)]
+         \item What does this mean for 99.99999999\% reliability for telecommunications infrastructure?
+         \item What does this mean in the context of a 5\% false positive rate for some clinical tests?
+         \item Safety is a game of empirical risk and set by the court cost associated with a failure
+         \item Everything that will go wrong \textbf{eventually}
+        \end{enumerate}
+    \end{bee}
+\end{frame}
+
+\begin{frame}{Car Failures}
+    Let's assume 10 billion cars, each operating for roughly 10\% of the year at a speed of 60km/hour. There are 8760 hours in a year (roughly $10^4$), so we are assuming each car operates for roughly 1000 hours per year ($10^3$). How many catastrophic and preventable failures do we find acceptable as a society? 
+\end{frame}
+
+\begin{frame}{Gamma Distribution}
+The gamma distribution has two parameters: a shape parameter $k$ and a scale parameter $\theta$. The probability density function (PDF) of the gamma distribution is given by:
+
+\begin{equation}
+f(x) = \frac{x^{k-1}e^{-\frac{x}{\theta}}}{\theta^k \Gamma(k)}
+\end{equation}
+
+where $x \geq 0$ is the random variable, and $\Gamma(k)$ is the gamma function, defined as:
+
+\begin{equation}
+\Gamma(k) = \int_0^\infty t^{k-1} e^{-t} dt
+\end{equation}
+\end{frame}
+
+
+\begin{frame}{CDF of Gamma Distribution}
+\begin{equation}
+F(x) = \frac{1}{\Gamma(k)} \int_0^x t^{k-1} e^{-\frac{t}{\theta}} dt
+\end{equation}
+which simplifies to 
+\begin{equation}
+F(x) = \frac{1}{} \int_0^x t^{k-1} e^{-\frac{t}{\theta}} dt
+\end{equation}
+\end{frame}
+
+\begin{frame}{Weibull Distribution}
+
+The Weibull distribution has two parameters: a shape parameter $\alpha$ and a scale parameter $\lambda$. The probability density function (PDF) of the Weibull distribution is given by:
+
+\begin{equation}
+f(x) = \begin{cases}
+\frac{\alpha}{\lambda} \Big(\frac{x}{\lambda}\Big)^{\alpha-1} e^{-(\frac{x}{\lambda})^\alpha} & x \geq 0 \
+0 & x < 0
+\end{cases}
+\end{equation}
+
+where $x$ is the random variable, and $\alpha, \lambda > 0$ are the shape and scale parameters, respectively.
+
+The expected value or mean of the Weibull distribution is $\mu = \lambda \Gamma(1 + \frac{1}{\alpha})$, where $\Gamma$ is the gamma function. The variance is $\sigma^2 = \lambda^2 [\Gamma(1 + \frac{2}{\alpha}) - (\Gamma(1 + \frac{1}{\alpha}))^2]$.
+
+\end{frame}
+
+\begin{frame}{CDF of Weibull}
+    
+The cumulative distribution function (CDF) of the Weibull distribution is given by:
+
+\begin{equation}
+F(x) = 1 - e^{-(\frac{x}{\lambda})^\alpha}
+\end{equation}
+
+where $x \geq 0$. The CDF can be used to compute probabilities of events or intervals.
+
+\end{frame}
+
+
+
+\begin{frame}{Accelerated Failure Time Models}
+    
+
+\begin{equation}
+T \sim Weibull(\alpha, \lambda)
+\end{equation}
+
+
+    
+The logarithm of the survival time is then modeled as a linear function of some covariates $x_1, x_2, ..., x_p$:
+
+\begin{equation}
+log(T) = \beta_0 + \beta_1x_1 + \beta_2x_2 + ... + \beta_px_p + \epsilon
+\end{equation}
+
+where $\beta_0, \beta_1, ..., \beta_p$ are the coefficients of the linear model, and $\epsilon$ is an error term. The coefficients represent the effect of the covariates on the logarithm of the survival time.
+
+\end{frame}
+\begin{frame}{Covariates}
+
+To account for the effect of the covariates on the scale parameter $\lambda$, an acceleration factor $\gamma$ is introduced:
+
+\begin{equation}
+log(\lambda) = \delta_0 + \delta_1x_1 + \delta_2x_2 + ... + \delta_px_p
+\end{equation}
+
+The acceleration factor $\gamma$ is defined as:
+
+\begin{equation}
+\gamma = e^{\delta_0}
+\end{equation}
+
+The acceleration factor is a multiplicative factor that speeds up or slows down the rate at which the event occurs. If $\gamma < 1$, then the survival time is longer for a given set of covariates, and if $\gamma > 1$, then the survival time is shorter.
+
+\end{frame}
+\begin{frame}{Accelerated Failure Time Models}
+
+Therefore, the AFT model can be written as:
+
+\begin{equation}
+T = \gamma^{-1} \cdot \Big(\frac{-log(\mathcal{X})}{\lambda}\Big)^{\frac{1}{\alpha}}
+\end{equation}
+
+where $\mathcal{X}$ is a random variable from a uniform distribution on $(0,1)$, and $\gamma$, $\lambda$, and $\alpha$ are estimated from the data using maximum likelihood estimation or Bayesian methods.
+\end{frame}
+
+
+\begin{frame}{Weibull vs Gamma}
+    \begin{columns}
+        \begin{column}{4.5cm}
+        \centering
+        \includegraphics[height=5cm]{2-content/gamma.png}
+        \caption{$\Gamma$ distribution}
+        \end{column}
+        \begin{column}{4.5cm}
+        \centering
+        \includegraphics[height=5cm]{2-content/weibull.png}
+         \caption{Weibull distribution}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% \begin{frame}{Cumulative Failures}
+% Let's say the $R_{failure} = .01 \frac{failures}{second}$. This implies the time to failure is what?
+% What is our chance of failure after 3 seconds?
+% \end{frame}
+
+% \begin{frame}{Chance of Failure after 3 seconds.}
+%     Well, if we assume that the failure rate is the same, regardless of the time. Then we know that the chance of success in one second is given by $1 - R_{failure}$. Since each second is independent, we can simply multiply them.
+%     $$
+%     R_{failure}(\mathrm{time}=3~\mathrm{seconds}) =  R_{failure} \cdot R_{failure} \cdot R_{failure} = R_{failure}^3
+%     $$
+% \end{frame}
+
+
+% \begin{frame}{Chance of Failure for p=.05.}
+%     Well, if we assume that the failure rate is the same, regardless of the time. Then we know that the chance of success in one second is given by  $R_{failure}$. Since each second is independent, 
+%     we can simply multiply them.
+%     $$
+%     R_{failure}(\mathrm{time}=3~\mathrm{seconds}) = .05 *3 \approx 15\%
+%     $$
+    
+% \end{frame}
+
+
+
+\begin{frame}{AI Failures}
+    \begin{figure}
+        \centering
+        \includegraphics[width=\textwidth]{2-content/FGM.pdf}
+        \caption{Noisy Failures}
+    \end{figure}
+\end{frame}
+
+\begin{frame}{AI Failures}
+    \begin{figure}
+        \centering
+        \includegraphics[width=\textwidth]{2-content/Pixel.pdf}
+        \caption{Single-Pixel Failures}
+    \end{figure}
+\end{frame}
+
+\begin{frame}{AI Failures}
+    \begin{figure}
+        \centering
+        \includegraphics[width=\textwidth]{2-content/HSJ.pdf}
+        \caption{Blind Failures}
+    \end{figure}
+\end{frame}
+
+\begin{frame}{AI Failures}
+    \begin{figure}
+        \centering
+        \includegraphics[width=\textwidth]{2-content/Deep.pdf}
+        \caption{Deep Failures}
+    \end{figure}
+\end{frame}
+
+
+% \begin{frame}{Wrapping Back Around}
+%      \begin{bee}[]
+%         \begin{enumerate}[1)]
+%          \item Models only \textit{approximate} reality
+%          \item If you can't explain it to a general audience, then you shouldn't use it
+%          \item Rare failures are far more likely than you think
+%          \item Likewise, your system will fail
+%          \item So minimize the risk of that happening by understanding your problem as a whole system
+%         \end{enumerate}
+%     \end{bee}
+% \end{frame}
+
+% \begin{frame}[plain]
+%     \begin{columns}
+        
+%         \begin{column}{5cm}
+%             \begin{bee}[]
+%  \begin{table}[]
+%  \begin{tabular}{lllll}
+%            &       & \multicolumn{2}{l}{Measurement} &  \\
+%            &       & True           & False          &  \\
+%  \multirow{2}{*}{Reality} & True  & True Positive  & False Negative &  \\
+%            & False & False Positive & False          & 
+%  \end{tabular}
+%  \end{table}
+%             \end{bee}
+%         \end{column}
+%         \begin{column}{5cm}
+%             \begin{bee}[note 1]
+%  Lorem ipsum dolor sit amet, consectetuer adipiscing elit.
+%  Etiam lobortis facilisis sem. 
+%             \end{bee}
+%             \begin{bee}[note 2]
+%  Lorem ipsum dolor sit amet, consectetuer adipiscing elit.
+%  Etiam lobortis facilisis sem. 
+%             \end{bee}
+%         \end{column}
+%     \end{columns}
+% \end{frame}
+
+% \begin{frame}{Title}
+%     \begin{bee}[list]
+%         \begin{enumerate}[$\bullet$]
+%             \item element 1
+%             \item element 2
+%             \item element 3
+%         \end{enumerate}
+%     \end{bee}
+%     \centering
+%     \url{https://github.com/sdesch/minimalist-beamer-latex}
+% \end{frame}
